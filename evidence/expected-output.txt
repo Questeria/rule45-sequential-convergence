@@ -1,0 +1,36 @@
+python -B verify_rule45.py
+Exact cyclic-word certificate: the identity holds on all 16 five-bit words.
+All 8 entries of the local Rule 45 table give the translated-edge identity.
+Direct in-place table check n=3: all 8 states reach the three fixed points.
+Direct in-place table check n=6: all 64 states reach the three fixed points.
+Direct in-place table check n=9: all 512 states reach the three fixed points.
+Direct in-place table check n=12: all 4096 states reach the three fixed points.
+Negative controls at n=6 from all zeros: reverse sweep period 5, synchronous period 2.
+Six-cell example in physical site order: 000000 -> 101011 -> 001101 -> 001001
+
+python -B audit_rings.py
+n=3: 8 starts, 3 fixed points, basin sizes [3, 2, 3], exact maximum 2 sweeps.
+n=6: 64 starts, 3 fixed points, basin sizes [22, 21, 21], exact maximum 4 sweeps.
+n=9: 512 starts, 3 fixed points, basin sizes [171, 171, 170], exact maximum 4 sweeps.
+n=12: 4,096 starts, 3 fixed points, basin sizes [1365, 1366, 1365], exact maximum 5 sweeps.
+n=15: 32,768 starts, 3 fixed points, basin sizes [10922, 10923, 10923], exact maximum 6 sweeps.
+n=18: 262,144 starts, 3 fixed points, basin sizes [87381, 87381, 87382], exact maximum 6 sweeps.
+n=21: 2,097,152 starts, 3 fixed points, basin sizes [699051, 699050, 699051], exact maximum 6 sweeps.
+Total initial rings: 2,396,744.
+
+python -B astra_verify.py
+Overlap graph: 10 vertices, 16 edges, 9 simple cycles. Recovered coefficients -6, 4, all ten potentials and all six nonzero words.
+Six cells, all-zero start: forward period 1.
+Six cells, all-zero start: reverse period 5.
+Six cells, all-zero start: parallel period 2.
+n=3: 8 starts, basins [3, 2, 3], maximum 2 sweeps.
+n=6: 64 starts, basins [22, 21, 21], maximum 4 sweeps.
+n=9: 512 starts, basins [171, 171, 170], maximum 4 sweeps.
+n=12: 4,096 starts, basins [1365, 1366, 1365], maximum 5 sweeps.
+n=15: 32,768 starts, basins [10922, 10923, 10923], maximum 6 sweeps.
+n=18: 262,144 starts, basins [87381, 87381, 87382], maximum 6 sweeps.
+n=21: 2,097,152 starts, basins [699051, 699050, 699051], maximum 6 sweeps.
+n=24: 16,777,216 starts, basins [5592406, 5592405, 5592405], maximum 6 sweeps.
+n=27: 134,217,728 starts, basins [44739243, 44739243, 44739242], maximum 6 sweeps.
+All manuscript rows matched (2,396,744 starts).
+Symbolic coverage through n=27: 153,391,688 starts.

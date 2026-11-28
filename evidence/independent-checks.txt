@@ -1,0 +1,44 @@
+Additional checks of sequential Rule 45
+
+Scope
+The paper proves convergence for every positive multiple of three.
+The table reports finite computations. Phase j has ones at the sites
+congruent to j modulo three. Time counts complete left-to-right sweeps.
+
+Independent numerical reproduction
+Claude Fable 5.2 built the sweep from Wolfram rule number 45, numbered
+site zero as the most significant bit, and traced predecessors starting
+at the three fixed points. The following four columns give the three
+basin sizes and the largest time to first reach a fixed point.
+
+sites   phase 0      phase 1      phase 2      maximum sweeps
+    3          3            2            3                  2
+    6         22           21           21                  4
+    9        171          171          170                  4
+   12       1365         1366         1365                  5
+   15      10922        10923        10923                  6
+   18      87381        87381        87382                  6
+   21     699051       699050       699051                  6
+   24    5592406      5592405      5592405                  6
+   27   44739243     44739243     44739242                  6
+
+All nine basin triples sum to the full state space at the indicated
+size. Together the nine sizes cover 153,391,688 starts. The separate
+symbolic calculation in astra_verify.py reproduces all nine rows.
+
+Additional derivation of Lemma 2
+GPT-6.2 Sol checked the manuscript computation through 21 sites and
+gave this alternative count. Starting after each rise, write the lengths
+of the run of ones and the following run of zeros as 1+a_i and 1+b_i.
+The indices are cyclic and a_i,b_i are each zero or one. With k rises
+in a period of 3k bits, sum_i (a_i+b_i)=k. The number of pairs of
+rises two positions apart is sum_i (1-a_i)(1-b_i)=sum_i a_i b_i.
+The corresponding count for equal edges is
+sum_i (a_i b_i + b_i a_(i+1)). Translation equates these two counts.
+Each product b_i a_(i+1) is therefore zero. Every fall gap is
+2+b_i+a_(i+1), at most three. Its mean is three, forcing every gap
+to equal three.
+
+These were internal technical checks. Gemini 4 Neon also reviewed the
+manuscript. The author confirmed that review; no separate numerical
+reproduction is attributed to Gemini.
